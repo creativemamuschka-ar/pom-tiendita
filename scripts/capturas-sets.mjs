@@ -1,4 +1,4 @@
-// Capturas de las dos variantes de sets (pop-up y página aparte).
+// Prueba del pop-up de sets: abrir, cambiar de foto, cerrar con Escape y enlace directo.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { createServer } from 'node:http';
@@ -34,12 +34,6 @@ for (const [n, w, h] of [['escritorio', 1440, 900], ['celular', 390, 844]]) {
   await p.goto('http://127.0.0.1:4330/pom-tiendita/#set-baby-shower', { waitUntil: 'networkidle' });
   await p.waitForTimeout(600);
   if (!(await p.locator('dialog#set-baby-shower[open]').count())) errores.push(`${n}: el enlace directo no abrió el set`);
-  await p.goto('http://127.0.0.1:4330/pom-tiendita/prueba-pagina/', { waitUntil: 'networkidle' });
-  await p.locator('a[href$="/sets/set-navidad/"]').click();
-  await p.waitForLoadState('networkidle');
-  await p.screenshot({ path: `capturas/sets-${n}-pagina.png`, fullPage: true });
-  const desborde = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  if (desborde > 0) errores.push(`${n}: scroll horizontal en página de set`);
   await p.close();
 }
 await b.close(); srv.close();
