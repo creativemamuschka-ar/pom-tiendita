@@ -1,8 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// SITE y BASE se completan cuando publiquemos (GitHub Pages / Netlify).
+// El sitio se publica en GitHub Pages: https://creativemamuschka-ar.github.io/pom-tiendita/
+// Si más adelante se usa un dominio propio, cambiar `site` y poner `base: '/'`.
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://example.com',
-  base: process.env.BASE_PATH || '/',
+  site: 'https://creativemamuschka-ar.github.io',
+  base: '/pom-tiendita',
 });

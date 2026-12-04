@@ -1,0 +1,17 @@
+---
+// Logo de POM: flor de cinco pétalos con un corazón en el centro.
+interface Props { class?: string; titulo?: string }
+const { class: className = '', titulo } = Astro.props;
+const R = 20, r = 22, v = 34.8;
+const p = (rad: number, ang: number) => {
+  const a = (ang * Math.PI) / 180;
+  return `${(50 + rad * Math.cos(a)).toFixed(2)} ${(50 + rad * Math.sin(a)).toFixed(2)}`;
+};
+let flor = `M${p(v, -90 - 36)}`;
+for (let i = 0; i < 5; i++) flor += ` A${r} ${r} 0 1 1 ${p(v, -90 + 36 + i * 72)}`;
+flor += ' Z';
+---
+<svg class={className} viewBox="-13 -16.5 126 126" role={titulo ? 'img' : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : 'true'}>
+  <path d={flor} fill="none" stroke="#EEC198" stroke-width="14" stroke-linejoin="round" />
+  <path d="M50 60 C41 54 37 49 38 44.5 C39 40.5 44.5 39 50 44 C55.5 39 61 40.5 62 44.5 C63 49 59 54 50 60 Z" fill="#E89A8C" transform="translate(50 52) scale(1.7) translate(-50 -50)" />
+</svg>

@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Cortador from '../components/Cortador.astro';
 import Icono from '../components/Icono.astro';
+import Logo from '../components/Logo.astro';
 import tienda from '../data/tienda.json';
 import { whatsapp, whatsappProducto, instagram } from '../lib/enlaces';
 
@@ -21,7 +22,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
   <header class="cabecera">
     <div class="envoltura cabecera__fila">
       <a class="marca" href="#inicio" aria-label={`${tienda.nombre}, ir al inicio`}>
-        <Cortador forma="corazon" color="coral" class="marca__icono" />
+        <Logo class="marca__icono" />
         <span>{tienda.nombre}</span>
       </a>
       <nav class="menu" aria-label="Secciones">
@@ -40,7 +41,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     <section class="hero envoltura" id="inicio">
       <div class="hero__texto">
         <h1 data-entrar style="--orden:0">
-          Cortadores de galletitas <span class="resaltado">impresos en 3D</span>, con la forma que imagines
+          {tienda.titular.antes} <span class="resaltado">{tienda.titular.resaltado}</span>{tienda.titular.despues}
         </h1>
         <p class="hero__bajada" data-entrar style="--orden:1">{tienda.descripcion}</p>
         <div class="hero__acciones" data-entrar style="--orden:2">
@@ -67,8 +68,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     <!-- ============ QUÉ HACEMOS ============ -->
     <section class="valor envoltura" aria-labelledby="titulo-valor">
       <h2 id="titulo-valor" class="valor__titulo">
-        Diseñamos cada cortador en la compu y lo imprimimos capa por capa, para que tus galletitas salgan{' '}
-        <em>exactamente</em> como las pensaste.
+        {tienda.frase.antes} <em>{tienda.frase.resaltado}</em> {tienda.frase.despues}
       </h2>
       <ul class="valor__lista">
         {
@@ -171,19 +171,19 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     <!-- ============ CONTACTO ============ -->
     <section class="contacto envoltura" id="contacto" aria-labelledby="titulo-contacto">
       <div class="contacto__caja">
-        <Cortador forma="muneco" color="manteca" class="contacto__muneco" rotar={-8} />
-        <h2 id="titulo-contacto">¿Tenés una idea? Contanos y la hacemos cortador.</h2>
-        <p>Respondemos todas las consultas por WhatsApp e Instagram.</p>
+        <Cortador forma="muneco" color="coral" class="contacto__muneco" rotar={-8} />
+        <h2 id="titulo-contacto">{tienda.contactoTitulo}</h2>
+        <p>{tienda.contactoTexto}</p>
         <div class="contacto__acciones">
-          <a class="boton boton--invertido" href={whatsapp()} target="_blank" rel="noopener">
+          <a class="boton" href={whatsapp()} target="_blank" rel="noopener">
             <Icono nombre="whatsapp" /> {tienda.whatsappTexto}
           </a>
-          <a class="boton boton--invertido boton--claro" href={instagram} target="_blank" rel="noopener">
+          <a class="boton boton--claro" href={instagram} target="_blank" rel="noopener">
             <Icono nombre="instagram" /> @{tienda.instagram}
           </a>
           {
             tienda.email && (
-              <a class="boton boton--invertido boton--claro" href={`mailto:${tienda.email}`}>
+              <a class="boton boton--claro" href={`mailto:${tienda.email}`}>
                 <Icono nombre="mail" /> {tienda.email}
               </a>
             )
@@ -195,7 +195,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
 
   <footer class="pie envoltura">
     <p>© {new Date().getFullYear()} {tienda.nombre} · {tienda.ciudad}</p>
-    <p>Hecho a mano, capa por capa.</p>
+    <p>{tienda.pieFrase}</p>
   </footer>
 
 </Base>
@@ -206,7 +206,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(246 239 227 / 0.86);
+    background: rgb(254 247 237 / 0.86);
     backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid rgb(228 214 195 / 0.7);
@@ -221,14 +221,14 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     display: flex;
     align-items: center;
     gap: 10px;
-    font: 700 1.25rem/1 var(--f-titulos);
-    letter-spacing: -0.02em;
+    font: 800 1.5rem/1 var(--f-titulos);
+    letter-spacing: 0.02em;
     text-decoration: none;
     margin-right: auto;
   }
   .marca :global(.marca__icono) {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
   }
   .menu {
     display: flex;
@@ -293,7 +293,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     aspect-ratio: 1 / 1;
     border-radius: 36px;
     background:
-      radial-gradient(120% 90% at 30% 20%, #fbe7bf 0%, transparent 60%),
+      radial-gradient(120% 90% at 30% 20%, #fdeedd 0%, transparent 60%),
       var(--manteca);
     box-shadow:
       inset 0 0 0 1px rgb(42 30 23 / 0.05),
@@ -346,7 +346,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #d9a95a;
+    background: var(--durazno);
     opacity: 0.6;
   }
   .miga--1 { left: 58%; top: 8%; }
@@ -573,7 +573,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     height: 44px;
     border-radius: 50%;
     background: var(--acento);
-    color: #fff;
+    color: var(--tinta);
     font: 700 1.1rem/1 var(--f-titulos);
   }
   .pasos p {
@@ -630,8 +630,8 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
   .contacto__caja {
     position: relative;
     overflow: hidden;
-    background: var(--acento-fuerte);
-    color: var(--fondo);
+    background: var(--durazno);
+    color: var(--tinta);
     border-radius: 36px;
     padding: clamp(40px, 7vw, 96px);
   }
@@ -643,7 +643,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
   .contacto__caja > p {
     margin-top: 18px;
     font-size: 1.15rem;
-    color: #fbe3d8;
+    color: #5a463c;
     position: relative;
   }
   .contacto__acciones {

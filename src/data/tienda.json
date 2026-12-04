@@ -1,7 +1,20 @@
 {
-  "nombre": "Nombre de tu tienda",
+  "nombre": "POM",
   "lema": "Cortadores de galletitas impresos en 3D",
+  "titular": {
+    "antes": "Cortadores de galletitas",
+    "resaltado": "impresos en 3D",
+    "despues": ", con la forma que imagines"
+  },
   "descripcion": "Diseñamos e imprimimos cortadores de galletitas, sellos y marcadores de fondant. Modelos propios y a pedido, con tu logo, tu nombre o el dibujo que imagines.",
+  "frase": {
+    "antes": "Diseñamos cada cortador en la compu y lo imprimimos capa por capa, para que tus galletitas salgan",
+    "resaltado": "exactamente",
+    "despues": "como las pensaste."
+  },
+  "contactoTitulo": "¿Tenés una idea? Contanos y la hacemos cortador.",
+  "contactoTexto": "Respondemos todas las consultas por WhatsApp e Instagram.",
+  "pieFrase": "Hecho a mano, capa por capa.",
   "ciudad": "Tu ciudad",
   "whatsapp": "5491100000000",
   "whatsappTexto": "+54 9 11 0000-0000",
@@ -29,9 +42,18 @@
   ],
   "pagosNota": "Para pedidos personalizados pedimos una seña del 50% para empezar a diseñar.",
   "envios": [
-    { "titulo": "Retiro", "texto": "Coordinamos punto de retiro en Tu ciudad." },
-    { "titulo": "Envío a domicilio", "texto": "Por correo a todo el país. El costo depende del destino." },
-    { "titulo": "Cadete", "texto": "Envíos en el día dentro de la zona, a convenir." }
+    {
+      "titulo": "Retiro",
+      "texto": "Coordinamos punto de retiro en Tu ciudad."
+    },
+    {
+      "titulo": "Envío a domicilio",
+      "texto": "Por correo a todo el país. El costo depende del destino."
+    },
+    {
+      "titulo": "Cadete",
+      "texto": "Envíos en el día dentro de la zona, a convenir."
+    }
   ],
   "pasos": [
     "Nos escribís por WhatsApp o Instagram con lo que buscás.",

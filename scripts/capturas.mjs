@@ -7,9 +7,10 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
 const raiz = new URL('../dist/', import.meta.url).pathname;
+const BASE = '/pom-tiendita';
 const tipos = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const servidor = createServer(async (req, res) => {
-  let ruta = decodeURIComponent(req.url.split('?')[0]);
+  let ruta = decodeURIComponent(req.url.split('?')[0]).replace(BASE, '');
   if (ruta.endsWith('/')) ruta += 'index.html';
   try {
     const datos = await readFile(join(raiz, ruta));
@@ -26,7 +27,7 @@ for (const [nombre, w, h] of tamanos) {
   const pagina = await navegador.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   pagina.on('console', (m) => m.type() === 'error' && errores.push(`${nombre}: ${m.text()}`));
   pagina.on('requestfailed', (r) => errores.push(`${nombre}: falló ${r.url()}`));
-  await pagina.goto('http://127.0.0.1:4329/', { waitUntil: 'networkidle' });
+  await pagina.goto('http://127.0.0.1:4329/pom-tiendita/', { waitUntil: 'networkidle' });
   await pagina.waitForTimeout(1500);
   const desborde = await pagina.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (desborde > 0) errores.push(`${nombre}: scroll horizontal de ${desborde}px`);

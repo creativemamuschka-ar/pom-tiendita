@@ -9,11 +9,11 @@ interface Props {
 const { forma = 'estrella', color = 'coral', class: className = '', rotar = 0 } = Astro.props;
 
 const colores: Record<string, [string, string, string]> = {
-  coral: ['#E8613F', '#B8432A', '#F58B6C'],
-  manteca: ['#EDB63C', '#BF8A1D', '#F7D27A'],
-  menta: ['#4FA585', '#357A60', '#82C7AB'],
-  cielo: ['#4E8FD1', '#336AA3', '#86B6E6'],
-  rosa: ['#E5779B', '#B5506F', '#F2A3BE'],
+  coral: ['#E8907F', '#BF6758', '#F4B5A8'],
+  manteca: ['#EBB784', '#C08A55', '#F6D6B2'],
+  menta: ['#7DB89A', '#548D71', '#A9D3BC'],
+  cielo: ['#7FA8D4', '#5680AD', '#AECAE7'],
+  rosa: ['#E58FA8', '#B9667F', '#F2B9C9'],
 };
 const [base, oscuro, claro] = colores[color] ?? colores.coral;
 

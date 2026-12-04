@@ -3,18 +3,19 @@
    si querés cambiar la paleta, se cambia acá y listo.
    ========================================================== */
 :root {
-  --fondo: #f6efe3;
-  --superficie: #fffaf2;
-  --tinta: #2a1e17;
-  --tinta-suave: #66544a;
-  --linea: #e4d6c3;
-  --acento: #e8613f;
-  --acento-fuerte: #b8432a;
-  --manteca: #f3dba6;
-  --menta: #cfe6da;
-  --cielo: #d3e3f3;
-  --rosa: #f6d5df;
-  --coral-claro: #f8d3c5;
+  --fondo: #fef7ed;
+  --superficie: #fffcf7;
+  --tinta: #3a2a22;
+  --tinta-suave: #6e5a50;
+  --linea: #efdfcc;
+  --acento: #e89a8c;
+  --acento-fuerte: #b0574a;
+  --manteca: #f6dcc0;
+  --durazno: #eec198;
+  --menta: #d8eadf;
+  --cielo: #dbe7f1;
+  --rosa: #f7dce3;
+  --coral-claro: #f8d9d2;
 
   --f-titulos: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, sans-serif;
   --f-texto: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -53,11 +54,11 @@ body {
 
 ::selection {
   background: var(--acento);
-  color: #fff;
+  color: var(--tinta);
 }
 
 html {
-  scrollbar-color: #cdb9a0 var(--fondo);
+  scrollbar-color: #e2c4a4 var(--fondo);
 }
 
 img,
