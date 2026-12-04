@@ -1,0 +1,755 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Cortador from '../components/Cortador.astro';
+import Icono from '../components/Icono.astro';
+import tienda from '../data/tienda.json';
+import { whatsapp, whatsappProducto, instagram } from '../lib/enlaces';
+
+// Publicaciones: las más nuevas primero, las "destacado" adelante de todo.
+const publicaciones = (await getCollection('publicaciones', ({ data }) => !data.oculto)).sort(
+  (a, b) => Number(b.data.destacado) - Number(a.data.destacado) || b.data.fecha.valueOf() - a.data.fecha.valueOf(),
+);
+
+const fecha = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long' });
+const formasValor = ['estrella', 'corazon', 'nube'];
+const coloresValor = ['coral', 'rosa', 'cielo'];
+---
+
+<Base>
+  <header class="cabecera">
+    <div class="envoltura cabecera__fila">
+      <a class="marca" href="#inicio" aria-label={`${tienda.nombre}, ir al inicio`}>
+        <Cortador forma="corazon" color="coral" class="marca__icono" />
+        <span>{tienda.nombre}</span>
+      </a>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#productos">Productos</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="boton boton--chico" href={whatsapp()} target="_blank" rel="noopener">
+        <Icono nombre="whatsapp" /> <span class="ocultar-movil">Escribinos</span><span class="solo-movil">WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============ HERO ============ -->
+    <section class="hero envoltura" id="inicio">
+      <div class="hero__texto">
+        <h1 data-entrar style="--orden:0">
+          Cortadores de galletitas <span class="resaltado">impresos en 3D</span>, con la forma que imagines
+        </h1>
+        <p class="hero__bajada" data-entrar style="--orden:1">{tienda.descripcion}</p>
+        <div class="hero__acciones" data-entrar style="--orden:2">
+          <a class="boton" href={whatsapp()} target="_blank" rel="noopener">
+            <Icono nombre="whatsapp" /> Pedir por WhatsApp
+          </a>
+          <a class="boton boton--claro" href={instagram} target="_blank" rel="noopener">
+            <Icono nombre="instagram" /> Ver Instagram
+          </a>
+        </div>
+      </div>
+      <div class="hero__mesa" aria-hidden="true">
+        <Cortador forma="estrella" color="manteca" class="pieza pieza--1" />
+        <Cortador forma="corazon" color="coral" class="pieza pieza--2" />
+        <Cortador forma="nube" color="cielo" class="pieza pieza--3" />
+        <Cortador forma="arbol" color="menta" class="pieza pieza--4" />
+        <Cortador forma="flor" color="rosa" class="pieza pieza--5" />
+        <span class="miga miga--1"></span>
+        <span class="miga miga--2"></span>
+        <span class="miga miga--3"></span>
+      </div>
+    </section>
+
+    <!-- ============ QUÉ HACEMOS ============ -->
+    <section class="valor envoltura" aria-labelledby="titulo-valor">
+      <h2 id="titulo-valor" class="valor__titulo">
+        Diseñamos cada cortador en la compu y lo imprimimos capa por capa, para que tus galletitas salgan{' '}
+        <em>exactamente</em> como las pensaste.
+      </h2>
+      <ul class="valor__lista">
+        {
+          tienda.valor.map((v, i) => (
+            <li>
+              <Cortador forma={formasValor[i % 3]} color={coloresValor[i % 3]} class="valor__icono" />
+              <h3>{v.titulo}</h3>
+              <p>{v.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- ============ PUBLICACIONES ============ -->
+    <section class="productos" id="productos" aria-labelledby="titulo-productos">
+      <div class="envoltura">
+        <div class="productos__cabeza">
+          <h2 id="titulo-productos">Novedades del taller</h2>
+          <a class="enlace-flecha" href={instagram} target="_blank" rel="noopener">
+            Más en Instagram <Icono nombre="flecha" />
+          </a>
+        </div>
+        <ul class="grilla">
+          {
+            publicaciones.map((p) => (
+              <li class:list={['tarjeta', { 'tarjeta--destacada': p.data.destacado }]}>
+                <div class:list={['tarjeta__foto', `fondo-${p.data.color}`]}>
+                  {p.data.foto ? (
+                    <Image
+                      src={p.data.foto}
+                      alt={p.data.fotoAlt ?? p.data.titulo}
+                      widths={[400, 700, 1000]}
+                      sizes="(min-width: 900px) 33vw, 100vw"
+                    />
+                  ) : (
+                    <Cortador forma={p.data.forma} color={p.data.color} class="tarjeta__ilustracion" />
+                  )}
+                </div>
+                <div class="tarjeta__cuerpo">
+                  <p class="tarjeta__meta">
+                    {p.data.etiqueta && <span class="chip">{p.data.etiqueta}</span>}
+                    <time datetime={p.data.fecha.toISOString()}>{fecha.format(p.data.fecha)}</time>
+                  </p>
+                  <h3>{p.data.titulo}</h3>
+                  <p class="tarjeta__texto">{p.body?.trim()}</p>
+                  <div class="tarjeta__pie">
+                    {p.data.precio && <span class="precio">{p.data.precio}</span>}
+                    <a class="enlace-flecha" href={whatsappProducto(p.data.titulo)} target="_blank" rel="noopener">
+                      Consultar <Icono nombre="flecha" />
+                    </a>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO COMPRAR ============ -->
+    <section class="comprar" id="como-comprar" aria-labelledby="titulo-comprar">
+      <div class="envoltura">
+        <h2 id="titulo-comprar">Cómo comprar</h2>
+        <ol class="pasos">
+          {
+            tienda.pasos.map((paso, i) => (
+              <li>
+                <span class="pasos__numero">{i + 1}</span>
+                <p>{paso}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="comprar__columnas">
+          <div>
+            <h3><Icono nombre="pago" /> Medios de pago</h3>
+            <ul class="lista">
+              {tienda.pagos.map((m) => <li>{m}</li>)}
+            </ul>
+            {tienda.pagosNota && <p class="nota">{tienda.pagosNota}</p>}
+          </div>
+          <div>
+            <h3><Icono nombre="camion" /> Envíos y retiro</h3>
+            <ul class="lista lista--envios">
+              {
+                tienda.envios.map((e) => (
+                  <li>
+                    <strong>{e.titulo}</strong>
+                    <span>{e.texto}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="contacto envoltura" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contacto__caja">
+        <Cortador forma="muneco" color="manteca" class="contacto__muneco" rotar={-8} />
+        <h2 id="titulo-contacto">¿Tenés una idea? Contanos y la hacemos cortador.</h2>
+        <p>Respondemos todas las consultas por WhatsApp e Instagram.</p>
+        <div class="contacto__acciones">
+          <a class="boton boton--invertido" href={whatsapp()} target="_blank" rel="noopener">
+            <Icono nombre="whatsapp" /> {tienda.whatsappTexto}
+          </a>
+          <a class="boton boton--invertido boton--claro" href={instagram} target="_blank" rel="noopener">
+            <Icono nombre="instagram" /> @{tienda.instagram}
+          </a>
+          {
+            tienda.email && (
+              <a class="boton boton--invertido boton--claro" href={`mailto:${tienda.email}`}>
+                <Icono nombre="mail" /> {tienda.email}
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie envoltura">
+    <p>© {new Date().getFullYear()} {tienda.nombre} · {tienda.ciudad}</p>
+    <p>Hecho a mano, capa por capa.</p>
+  </footer>
+
+</Base>
+
+<style>
+  /* ---------- Cabecera ---------- */
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(246 239 227 / 0.86);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid rgb(228 214 195 / 0.7);
+  }
+  .cabecera__fila {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 72px;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 700 1.25rem/1 var(--f-titulos);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .marca :global(.marca__icono) {
+    width: 34px;
+    height: 34px;
+  }
+  .menu {
+    display: flex;
+    gap: 28px;
+  }
+  .menu a {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--tinta-suave);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition:
+      background-size 220ms var(--ease-out),
+      color 200ms ease;
+    padding-block: 4px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .menu a:hover {
+      color: var(--tinta);
+      background-size: 100% 1.5px;
+    }
+  }
+  .boton--chico {
+    min-height: 44px;
+    padding: 0 1.1em;
+    font-size: 0.95rem;
+  }
+  .solo-movil {
+    display: none;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    min-height: min(calc(100svh - 72px), 860px);
+    padding-block: clamp(32px, 6vw, 72px);
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.6vw, 5rem);
+    font-weight: 700;
+    max-width: 13ch;
+  }
+  .resaltado {
+    color: var(--acento-fuerte);
+  }
+  .hero__bajada {
+    margin-top: 24px;
+    font-size: clamp(1.08rem, 1.4vw, 1.25rem);
+    color: var(--tinta-suave);
+    max-width: 46ch;
+  }
+  .hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .hero__mesa {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 36px;
+    background:
+      radial-gradient(120% 90% at 30% 20%, #fbe7bf 0%, transparent 60%),
+      var(--manteca);
+    box-shadow:
+      inset 0 0 0 1px rgb(42 30 23 / 0.05),
+      0 30px 60px -40px rgb(120 70 20 / 0.55);
+    overflow: hidden;
+  }
+  .hero__mesa :global(.pieza) {
+    position: absolute;
+    animation: caer 900ms var(--ease-out) both;
+  }
+  .hero__mesa :global(.pieza--1) {
+    width: 46%;
+    left: 6%;
+    top: 6%;
+    rotate: -10deg;
+    animation-delay: 200ms;
+  }
+  .hero__mesa :global(.pieza--2) {
+    width: 42%;
+    right: 6%;
+    top: 12%;
+    rotate: 8deg;
+    animation-delay: 280ms;
+    --giro-desde: 14deg;
+  }
+  .hero__mesa :global(.pieza--3) {
+    width: 44%;
+    left: 4%;
+    bottom: 8%;
+    rotate: 6deg;
+    animation-delay: 360ms;
+  }
+  .hero__mesa :global(.pieza--4) {
+    width: 34%;
+    right: 12%;
+    bottom: 6%;
+    rotate: -6deg;
+    animation-delay: 430ms;
+    --giro-desde: 10deg;
+  }
+  .hero__mesa :global(.pieza--5) {
+    width: 26%;
+    left: 40%;
+    top: 40%;
+    rotate: 14deg;
+    animation-delay: 500ms;
+  }
+  .miga {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #d9a95a;
+    opacity: 0.6;
+  }
+  .miga--1 { left: 58%; top: 8%; }
+  .miga--2 { left: 34%; top: 54%; width: 6px; height: 6px; }
+  .miga--3 { right: 8%; top: 56%; width: 12px; height: 12px; }
+
+  /* ---------- Valor ---------- */
+  .valor {
+    padding-block: clamp(72px, 10vw, 140px);
+  }
+  .valor__titulo {
+    font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+    font-weight: 600;
+    max-width: 24ch;
+    line-height: 1.1;
+  }
+  .valor__titulo em {
+    font-style: normal;
+    color: var(--acento-fuerte);
+  }
+  .valor__lista {
+    list-style: none;
+    padding: 0;
+    margin: clamp(48px, 6vw, 80px) 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+  }
+  .valor__lista li {
+    border-top: 1.5px solid var(--tinta);
+    padding-top: 24px;
+  }
+  .valor__lista :global(.valor__icono) {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 18px;
+  }
+  .valor__lista h3 {
+    font-size: 1.45rem;
+    font-weight: 650;
+    margin-bottom: 8px;
+  }
+  .valor__lista p {
+    color: var(--tinta-suave);
+    max-width: 34ch;
+  }
+
+  /* ---------- Productos ---------- */
+  .productos {
+    background: var(--superficie);
+    border-block: 1px solid var(--linea);
+    padding-block: clamp(72px, 9vw, 120px);
+  }
+  .productos__cabeza {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(32px, 4vw, 52px);
+  }
+  .productos__cabeza h2 {
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  }
+  .enlace-flecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 600;
+    text-decoration: none;
+    min-height: 44px;
+  }
+  .enlace-flecha :global(.icono) {
+    transition: transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .enlace-flecha:hover :global(.icono) {
+      transform: translateX(3px);
+    }
+  }
+  .grilla {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 2.4vw, 28px);
+  }
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    background: var(--fondo);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    overflow: hidden;
+    transition:
+      transform 220ms var(--ease-out),
+      box-shadow 220ms ease;
+  }
+  .tarjeta__foto {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .tarjeta__foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms var(--ease-out);
+  }
+  .tarjeta__foto :global(.tarjeta__ilustracion) {
+    width: 52%;
+    transition: transform 300ms var(--ease-out);
+  }
+  .fondo-coral { background: var(--coral-claro); }
+  .fondo-manteca { background: var(--manteca); }
+  .fondo-menta { background: var(--menta); }
+  .fondo-cielo { background: var(--cielo); }
+  .fondo-rosa { background: var(--rosa); }
+  @media (hover: hover) and (pointer: fine) {
+    .tarjeta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px -24px rgb(42 30 23 / 0.35);
+    }
+    .tarjeta:hover .tarjeta__foto :global(img) {
+      transform: scale(1.03);
+    }
+    .tarjeta:hover .tarjeta__foto :global(.tarjeta__ilustracion) {
+      transform: rotate(-6deg) scale(1.03);
+    }
+  }
+  .tarjeta__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 22px 14px;
+    flex: 1;
+  }
+  .tarjeta__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: var(--tinta-suave);
+  }
+  .chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--linea);
+    background: var(--superficie);
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .tarjeta h3 {
+    font-size: 1.4rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .tarjeta__texto {
+    color: var(--tinta-suave);
+    font-size: 1rem;
+  }
+  .tarjeta__pie {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--linea);
+  }
+  .precio {
+    font: 650 1.1rem/1 var(--f-titulos);
+    font-variant-numeric: tabular-nums;
+  }
+  .tarjeta--destacada {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+  .tarjeta--destacada .tarjeta__foto {
+    flex: 1.2;
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+  .tarjeta--destacada .tarjeta__cuerpo {
+    flex: 1;
+    padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 18px;
+  }
+  .tarjeta--destacada h3 {
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  }
+  .tarjeta--destacada .tarjeta__foto :global(.tarjeta__ilustracion) {
+    width: 46%;
+  }
+
+  /* ---------- Cómo comprar ---------- */
+  .comprar {
+    background: var(--tinta);
+    color: var(--fondo);
+    padding-block: clamp(72px, 9vw, 120px);
+  }
+  .comprar h2 {
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  }
+  .pasos {
+    list-style: none;
+    padding: 0;
+    margin: clamp(36px, 5vw, 56px) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .pasos li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pasos__numero {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--acento);
+    color: #fff;
+    font: 700 1.1rem/1 var(--f-titulos);
+  }
+  .pasos p {
+    color: #e9dccb;
+    max-width: 26ch;
+  }
+  .comprar__columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    margin-top: clamp(56px, 7vw, 88px);
+    padding-top: clamp(40px, 5vw, 56px);
+    border-top: 1px solid rgb(246 239 227 / 0.18);
+  }
+  .comprar h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 650;
+    margin-bottom: 18px;
+  }
+  .comprar h3 :global(.icono) {
+    color: var(--acento);
+    width: 28px;
+    height: 28px;
+  }
+  .lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .lista li {
+    padding-block: 14px;
+    border-bottom: 1px solid rgb(246 239 227 / 0.14);
+  }
+  .lista--envios li {
+    display: grid;
+    gap: 2px;
+  }
+  .lista--envios span {
+    color: #d8c9b6;
+  }
+  .nota {
+    margin-top: 18px;
+    color: #d8c9b6;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Contacto ---------- */
+  .contacto {
+    padding-block: clamp(72px, 9vw, 120px);
+  }
+  .contacto__caja {
+    position: relative;
+    overflow: hidden;
+    background: var(--acento-fuerte);
+    color: var(--fondo);
+    border-radius: 36px;
+    padding: clamp(40px, 7vw, 96px);
+  }
+  .contacto__caja h2 {
+    font-size: clamp(2.2rem, 4.8vw, 4rem);
+    max-width: 16ch;
+    position: relative;
+  }
+  .contacto__caja > p {
+    margin-top: 18px;
+    font-size: 1.15rem;
+    color: #fbe3d8;
+    position: relative;
+  }
+  .contacto__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+    position: relative;
+  }
+  .contacto__caja :global(.contacto__muneco) {
+    position: absolute;
+    width: clamp(180px, 26vw, 340px);
+    right: -2%;
+    bottom: -12%;
+    opacity: 0.95;
+  }
+
+  /* ---------- Pie ---------- */
+  .pie {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-block: 28px 40px;
+    color: var(--tinta-suave);
+    font-size: 0.95rem;
+  }
+
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .hero h1 {
+      max-width: 15ch;
+    }
+    .hero__mesa {
+      max-width: 560px;
+      width: 100%;
+    }
+    .grilla {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pasos {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 36px;
+    }
+    .menu {
+      display: none;
+    }
+  }
+
+  /* ---------- Celular ---------- */
+  @media (max-width: 640px) {
+    .cabecera__fila {
+      min-height: 64px;
+    }
+    .ocultar-movil {
+      display: none;
+    }
+    .solo-movil {
+      display: inline;
+    }
+    .hero__acciones .boton {
+      width: 100%;
+    }
+    .hero__mesa {
+      border-radius: 28px;
+    }
+    .valor__lista,
+    .grilla,
+    .comprar__columnas {
+      grid-template-columns: 1fr;
+    }
+    .tarjeta--destacada {
+      grid-column: auto;
+      flex-direction: column;
+    }
+    .tarjeta--destacada .tarjeta__foto,
+    .tarjeta--destacada .tarjeta__cuerpo {
+      flex: none;
+      min-height: 0;
+    }
+    .tarjeta--destacada .tarjeta__foto {
+      aspect-ratio: 4 / 3;
+    }
+    .pasos {
+      grid-template-columns: 1fr;
+      row-gap: 24px;
+    }
+    .pasos li {
+      flex-direction: row;
+      align-items: center;
+    }
+    .contacto__caja {
+      border-radius: 28px;
+      padding-bottom: 180px;
+    }
+    .contacto__acciones .boton {
+      width: 100%;
+    }
+    .contacto__caja :global(.contacto__muneco) {
+      width: 170px;
+      bottom: -30px;
+    }
+  }
+</style>

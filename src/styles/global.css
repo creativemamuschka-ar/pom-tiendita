@@ -1,0 +1,223 @@
+/* ==========================================================
+   Estilos globales. Los colores y medidas viven en :root:
+   si querés cambiar la paleta, se cambia acá y listo.
+   ========================================================== */
+:root {
+  --fondo: #f6efe3;
+  --superficie: #fffaf2;
+  --tinta: #2a1e17;
+  --tinta-suave: #66544a;
+  --linea: #e4d6c3;
+  --acento: #e8613f;
+  --acento-fuerte: #b8432a;
+  --manteca: #f3dba6;
+  --menta: #cfe6da;
+  --cielo: #d3e3f3;
+  --rosa: #f6d5df;
+  --coral-claro: #f8d3c5;
+
+  --f-titulos: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, sans-serif;
+  --f-texto: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --radio: 22px;
+  --radio-chico: 12px;
+  --ancho: 1200px;
+  --margen: clamp(16px, 4vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--f-texto);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--acento);
+  color: #fff;
+}
+
+html {
+  scrollbar-color: #cdb9a0 var(--fondo);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titulos);
+  font-optical-sizing: auto;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.saltar {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--tinta);
+  color: var(--fondo);
+  padding: 10px 16px;
+  border-radius: var(--radio-chico);
+  text-decoration: none;
+}
+.saltar:focus {
+  top: 12px;
+}
+
+.envoltura {
+  width: 100%;
+  max-width: calc(var(--ancho) + var(--margen) * 2);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.icono {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 52px;
+  padding: 0 1.4em;
+  border-radius: 999px;
+  border: 1.5px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--fondo);
+  font: 600 1rem/1 var(--f-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+  box-shadow: 0 1px 0 rgb(42 30 23 / 0.1), 0 8px 20px -10px rgb(42 30 23 / 0.5);
+}
+.boton:active {
+  transform: scale(0.97);
+}
+.boton--claro {
+  background: transparent;
+  color: var(--tinta);
+  box-shadow: none;
+}
+.boton--invertido {
+  background: var(--fondo);
+  color: var(--tinta);
+  border-color: var(--fondo);
+}
+.boton--invertido.boton--claro {
+  background: transparent;
+  color: var(--fondo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover {
+    transform: translateY(-1px);
+    background: #000;
+  }
+  .boton--claro:hover {
+    background: var(--tinta);
+    color: var(--fondo);
+  }
+  .boton--invertido:hover {
+    background: #fff;
+  }
+  .boton--invertido.boton--claro:hover {
+    background: var(--fondo);
+    color: var(--tinta);
+  }
+  .boton:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ---------- Entrada del hero (una sola vez, al cargar) ---------- */
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+@keyframes caer {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) rotate(var(--giro-desde, -12deg)) scale(0.94);
+  }
+}
+[data-entrar] {
+  animation: entrar 700ms var(--ease-out) both;
+  animation-delay: calc(var(--orden, 0) * 70ms + 60ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  @keyframes entrar {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes caer {
+    from {
+      opacity: 0;
+    }
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

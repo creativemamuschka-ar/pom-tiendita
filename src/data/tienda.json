@@ -1,0 +1,42 @@
+{
+  "nombre": "Nombre de tu tienda",
+  "lema": "Cortadores de galletitas impresos en 3D",
+  "descripcion": "Diseñamos e imprimimos cortadores de galletitas, sellos y marcadores de fondant. Modelos propios y a pedido, con tu logo, tu nombre o el dibujo que imagines.",
+  "ciudad": "Tu ciudad",
+  "whatsapp": "5491100000000",
+  "whatsappTexto": "+54 9 11 0000-0000",
+  "mensajeWhatsapp": "¡Hola! Vi la página y quiero hacer una consulta.",
+  "instagram": "tu_usuario",
+  "email": "",
+  "valor": [
+    {
+      "titulo": "Diseño a medida",
+      "texto": "Mandanos una idea, un logo o un dibujo y lo convertimos en un cortador que es solo tuyo."
+    },
+    {
+      "titulo": "Pensados para cortar bien",
+      "texto": "Filo fino para un corte limpio y borde ancho para apoyar la mano sin lastimarte."
+    },
+    {
+      "titulo": "Sets para cada ocasión",
+      "texto": "Cumpleaños, Navidad, Pascua, baby showers y fechas de tu emprendimiento pastelero."
+    }
+  ],
+  "pagos": [
+    "Transferencia bancaria",
+    "Mercado Pago",
+    "Efectivo al retirar"
+  ],
+  "pagosNota": "Para pedidos personalizados pedimos una seña del 50% para empezar a diseñar.",
+  "envios": [
+    { "titulo": "Retiro", "texto": "Coordinamos punto de retiro en Tu ciudad." },
+    { "titulo": "Envío a domicilio", "texto": "Por correo a todo el país. El costo depende del destino." },
+    { "titulo": "Cadete", "texto": "Envíos en el día dentro de la zona, a convenir." }
+  ],
+  "pasos": [
+    "Nos escribís por WhatsApp o Instagram con lo que buscás.",
+    "Te mandamos el diseño y el presupuesto.",
+    "Pagás o señás y lo imprimimos.",
+    "Lo retirás o te lo enviamos."
+  ]
+}
