@@ -58,6 +58,13 @@ En la tarjeta se ve "Desde" con el primer precio, y al tocarla se abre el set co
 un botón "Pedir" por cada opción. Cada set tiene su propio enlace para compartir, por ejemplo
 `.../pom-tiendita/#set-navidad` (el nombre sale del archivo, sin la fecha).
 
+### Filtros y "Ver más"
+
+Los botones de filtro se arman solos con las etiquetas que uses (por eso conviene repetir
+siempre la misma palabra: "Navidad", no a veces "Navideño"). El buscador busca en el título,
+la etiqueta y el texto, con o sin tildes. Se muestran 9 publicaciones y el botón "Ver más"
+suma de a 9; ese número se cambia en `publicacionesPorTanda` dentro de `tienda.json`.
+
 El botón "Consultar" de cada publicación abre WhatsApp con el nombre del producto ya escrito.
 
 ## La forma más fácil: pedírselo a Claude

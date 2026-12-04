@@ -16,6 +16,11 @@ const publicaciones = (await getCollection('publicaciones', ({ data }) => !data.
   (a, b) => Number(b.data.destacado) - Number(a.data.destacado) || b.data.fecha.valueOf() - a.data.fecha.valueOf(),
 );
 
+// Etiquetas para los filtros, ordenadas por cantidad de publicaciones.
+const conteo = new Map<string, number>();
+publicaciones.forEach((p) => p.data.etiqueta && conteo.set(p.data.etiqueta, (conteo.get(p.data.etiqueta) ?? 0) + 1));
+const etiquetas = [...conteo.entries()].sort((a, b) => b[1] - a[1]).map(([e]) => e);
+const porTanda = tienda.publicacionesPorTanda ?? 9;
 const fecha = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long' });
 const formasValor = ['estrella', 'corazon', 'nube'];
 const coloresValor = ['coral', 'rosa', 'cielo'];
@@ -95,10 +100,26 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
             Más en Instagram <Icono nombre="flecha" />
           </a>
         </div>
-        <ul class="grilla">
+        <div class="filtros" data-filtros hidden>
+          <div class="filtros__chips" role="group" aria-label="Filtrar por tipo">
+            <button type="button" class="filtro" data-etiqueta="" aria-pressed="true">Todos</button>
+            {etiquetas.map((e) => <button type="button" class="filtro" data-etiqueta={e} aria-pressed="false">{e}</button>)}
+          </div>
+          <label class="buscador">
+            <span class="sr">Buscar productos</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input type="search" placeholder="Buscar: corazón, Navidad, logo…" data-buscar autocomplete="off" />
+          </label>
+        </div>
+        <p class="filtros__estado sr" aria-live="polite" data-estado></p>
+        <ul class="grilla" data-grilla data-tanda={porTanda}>
           {
             publicaciones.map((p) => (
-              <li class:list={['tarjeta', { 'tarjeta--destacada': p.data.destacado }]}>
+              <li
+                class:list={['tarjeta', { 'tarjeta--destacada': p.data.destacado }]}
+                data-etiqueta={p.data.etiqueta ?? ''}
+                data-texto={`${p.data.titulo} ${p.data.etiqueta ?? ''} ${p.body ?? ''}`}
+              >
                 <div class:list={['tarjeta__foto', `fondo-${p.data.color}`]}>
                   {(p.data.fotos?.length ?? 0) > 1 && <span class="tarjeta__cantidad">{p.data.fotos!.length} fotos</span>}
                   {(p.data.fotos?.[0] ?? p.data.foto) ? (
@@ -140,6 +161,13 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
             ))
           }
         </ul>
+        <div class="vacio" data-vacio hidden>
+          <p>No encontramos nada con eso. ¿Lo diseñamos para vos?</p>
+          <a class="boton" href={whatsapp('¡Hola! Busco un cortador que no encontré en la página: ')} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Consultanos</a>
+        </div>
+        <div class="mas" data-mas hidden>
+          <button type="button" class="boton boton--claro" data-ver-mas>Ver más</button>
+        </div>
       </div>
     </section>
 
@@ -246,6 +274,67 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
   });
   if (location.hash) abrir(decodeURIComponent(location.hash.slice(1)));
   addEventListener('hashchange', () => location.hash && abrir(decodeURIComponent(location.hash.slice(1))));
+</script>
+
+<script>
+  // Filtros, búsqueda y "Ver más". Sin JavaScript se ven todas las publicaciones.
+  const grilla = document.querySelector<HTMLElement>('[data-grilla]');
+  if (grilla) {
+    const tarjetas = [...grilla.querySelectorAll<HTMLElement>(':scope > li')];
+    const filtros = document.querySelector<HTMLElement>('[data-filtros]')!;
+    const chips = [...filtros.querySelectorAll<HTMLButtonElement>('[data-etiqueta]')];
+    const buscar = filtros.querySelector<HTMLInputElement>('[data-buscar]')!;
+    const mas = document.querySelector<HTMLElement>('[data-mas]')!;
+    const botonMas = mas.querySelector<HTMLButtonElement>('button')!;
+    const vacio = document.querySelector<HTMLElement>('[data-vacio]')!;
+    const estado = document.querySelector<HTMLElement>('[data-estado]')!;
+    const tanda = Number(grilla.dataset.tanda) || 9;
+    const normal = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const textos = tarjetas.map((t) => normal(t.dataset.texto ?? ''));
+    let etiqueta = '';
+    let limite = tanda;
+
+    const mostrar = (animarDesde = -1) => {
+      const palabras = normal(buscar.value).split(/\s+/).filter(Boolean);
+      const filtrando = etiqueta !== '' || palabras.length > 0;
+      const coinciden = tarjetas.filter((t, i) =>
+        (!etiqueta || t.dataset.etiqueta === etiqueta) && palabras.every((w) => textos[i].includes(w)),
+      );
+      tarjetas.forEach((t) => (t.hidden = true));
+      coinciden.forEach((t, i) => {
+        t.hidden = i >= limite;
+        t.classList.toggle('tarjeta--plana', filtrando);
+        t.classList.remove('tarjeta--nueva');
+        if (animarDesde >= 0 && i >= animarDesde && i < limite) {
+          t.style.setProperty('--orden', String(i - animarDesde));
+          t.classList.add('tarjeta--nueva');
+        }
+      });
+      tarjetas.forEach((t) => !coinciden.includes(t) && t.classList.toggle('tarjeta--plana', filtrando));
+      const restantes = coinciden.length - limite;
+      mas.hidden = restantes <= 0;
+      botonMas.textContent = `Ver más (${restantes})`;
+      vacio.hidden = coinciden.length > 0;
+      estado.textContent = `${coinciden.length} ${coinciden.length === 1 ? 'publicación' : 'publicaciones'}`;
+    };
+
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        etiqueta = c.dataset.etiqueta ?? '';
+        chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+        limite = tanda;
+        mostrar();
+      }),
+    );
+    buscar.addEventListener('input', () => { limite = tanda; mostrar(); });
+    botonMas.addEventListener('click', () => {
+      const desde = limite;
+      limite += tanda;
+      mostrar(desde);
+    });
+    filtros.hidden = chips.length <= 1 && tarjetas.length <= tanda;
+    mostrar();
+  }
 </script>
 
 <style>
@@ -581,6 +670,58 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
   }
   .tarjeta--destacada .tarjeta__foto :global(.tarjeta__ilustracion) {
     width: 46%;
+  }
+
+
+  /* ---------- Filtros y "Ver más" ---------- */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .filtros { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(24px, 3vw, 36px); }
+  .filtros[hidden] { display: none; }
+  .filtros__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtro {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--linea);
+    background: var(--fondo);
+    color: var(--tinta);
+    font: 600 0.95rem/1 var(--f-texto);
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out);
+  }
+  .filtro:active { transform: scale(0.97); }
+  .filtro[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
+  @media (hover: hover) and (pointer: fine) { .filtro[aria-pressed='false']:hover { border-color: var(--tinta); } }
+  .buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    background: var(--fondo);
+    flex: 0 1 320px;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .buscador:focus-within { border-color: var(--tinta); box-shadow: 0 0 0 3px rgb(232 154 140 / 0.35); }
+  .buscador svg { width: 18px; height: 18px; color: var(--tinta-suave); flex: none; }
+  .buscador input { border: 0; background: none; outline: none; font: inherit; font-size: 1rem; color: var(--tinta); width: 100%; min-width: 0; }
+  .buscador input::placeholder { color: #9a877b; }
+  .tarjeta[hidden] { display: none; }
+  .tarjeta--plana.tarjeta--destacada { grid-column: auto; flex-direction: column; }
+  .tarjeta--plana.tarjeta--destacada .tarjeta__foto { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
+  .tarjeta--plana.tarjeta--destacada .tarjeta__cuerpo { flex: 1; padding: 22px 22px 14px; }
+  .tarjeta--plana.tarjeta--destacada h3 { font-size: 1.4rem; }
+  .tarjeta--nueva { animation: entrar 360ms var(--ease-out) both; animation-delay: calc(min(var(--orden, 0), 8) * 40ms); }
+  .mas { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 48px); }
+  .mas[hidden], .vacio[hidden] { display: none; }
+  .vacio { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 48px 16px; text-align: center; color: var(--tinta-suave); font-size: 1.1rem; }
+  @media (max-width: 640px) {
+    .buscador { flex: 1 1 100%; order: -1; }
+    .filtros__chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); scrollbar-width: none; }
+    .filtro { flex: none; }
+    .mas .boton { width: 100%; }
   }
 
   /* ---------- Cómo comprar ---------- */
