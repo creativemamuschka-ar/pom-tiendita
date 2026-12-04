@@ -11,6 +11,9 @@ const publicaciones = defineCollection({
       titulo: z.string(),
       fecha: z.coerce.date(),
       foto: image().optional(),
+      // Sets: varias fotos (la primera es la portada) y precios según la cantidad.
+      fotos: z.array(image()).optional(),
+      precios: z.array(z.object({ cantidad: z.string(), precio: z.string() })).optional(),
       fotoAlt: z.string().optional(),
       precio: z.string().optional(),
       etiqueta: z.string().optional(),

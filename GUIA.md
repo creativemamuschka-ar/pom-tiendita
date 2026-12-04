@@ -23,12 +23,40 @@ y editá los datos de arriba (entre las líneas `---`) y el texto de abajo.
 | `titulo` | Sí | El nombre del producto |
 | `fecha` | Sí | `AAAA-MM-DD`. Las más nuevas aparecen primero |
 | `foto` | No | `./fotos/nombre.jpg` (la foto va en la carpeta `fotos`) |
+| `fotos` | No | Lista de fotos para un set (la primera es la portada) |
+| `precios` | No | Lista de opciones del set: `cantidad` y `precio` |
 | `fotoAlt` | No | Qué se ve en la foto (para accesibilidad) |
 | `precio` | No | Texto libre: `$ 6.000`, `Desde $ 8.500`, `Consultar` |
 | `etiqueta` | No | Una palabra: Navidad, Personalizado, Clásicos… |
 | `destacado` | No | `true` para mostrarla grande primera |
 | `oculto` | No | `true` para esconderla sin borrarla |
 | `forma`, `color` | No | Ilustración si no hay foto. Formas: corazon, estrella, nube, flor, muneco, arbol, circulo, conejo. Colores: coral, manteca, menta, cielo, rosa |
+
+### Sets (varias fotos y precios por cantidad)
+
+Un set es una publicación con `fotos` (la primera es la portada) y `precios`:
+
+```md
+---
+titulo: Set Navidad
+fecha: 2026-12-02
+etiqueta: Set temático
+fotos:
+  - ./fotos/navidad-completo.jpg
+  - ./fotos/navidad-arbol.jpg
+  - ./fotos/navidad-estrella.jpg
+precios:
+  - cantidad: 3 cortadores a elección
+    precio: $ 6.500
+  - cantidad: Set completo (8 cortadores)
+    precio: $ 15.000
+---
+Texto breve del set.
+```
+
+En la tarjeta se ve "Desde" con el primer precio, y al tocarla se abre el set con la galería y
+un botón "Pedir" por cada opción. Cada set tiene su propio enlace para compartir, por ejemplo
+`.../pom-tiendita/#set-navidad` (el nombre sale del archivo, sin la fecha).
 
 El botón "Consultar" de cada publicación abre WhatsApp con el nombre del producto ya escrito.
 

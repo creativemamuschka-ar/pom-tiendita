@@ -31,6 +31,8 @@ Las fotos van en `src/content/publicaciones/fotos/`. El formato está explicado 
    Texto breve de la publicación.
    ```
 
+   Para un **set** (varias fotos o varios precios) usá `fotos:` (lista, la primera es la portada)
+   y `precios:` (lista de `cantidad` + `precio`) en lugar de `foto` y `precio`; ver `GUIA.md`.
    Solo una publicación debería tener `destacado: true`; si marcás una nueva, sacáselo a la anterior.
    Para esconder una vieja sin borrarla: `oculto: true`.
 4. **Revisá.** `npm run build` tiene que terminar sin errores. Después `node scripts/capturas.mjs`

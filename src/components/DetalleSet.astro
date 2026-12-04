@@ -1,0 +1,81 @@
+---
+// Contenido de un set: galería, descripción y precios. Se usa en el pop-up y en la página del set.
+import type { CollectionEntry } from 'astro:content';
+import Galeria from './Galeria.astro';
+import Icono from './Icono.astro';
+import { whatsappSet, whatsappProducto } from '../lib/enlaces';
+interface Props { pub: CollectionEntry<'publicaciones'>; nivel?: 'h1' | 'h2' }
+const { pub, nivel = 'h2' } = Astro.props;
+const d = pub.data;
+const fotos = d.fotos ?? (d.foto ? [d.foto] : []);
+const Titulo = nivel;
+---
+<div class="detalle">
+  {fotos.length > 0 && <Galeria fotos={fotos} titulo={d.titulo} />}
+  <div class="detalle__info">
+    {d.etiqueta && <span class="chip">{d.etiqueta}</span>}
+    <Titulo class="detalle__titulo">{d.titulo}</Titulo>
+    <p class="detalle__texto">{pub.body?.trim()}</p>
+    {d.precios && d.precios.length > 0 ? (
+      <ul class="detalle__precios">
+        {d.precios.map((op) => (
+          <li>
+            <span class="detalle__opcion">{op.cantidad}</span>
+            <span class="detalle__precio">{op.precio}</span>
+            <a class="detalle__pedir" href={whatsappSet(d.titulo, op.cantidad)} target="_blank" rel="noopener" aria-label={`Pedir ${d.titulo}, ${op.cantidad}, por WhatsApp`}>
+              <Icono nombre="whatsapp" /> Pedir
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <a class="boton" href={whatsappProducto(d.titulo)} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Consultar</a>
+    )}
+    <p class="detalle__nota">El botón abre WhatsApp con tu pedido ya escrito.</p>
+  </div>
+</div>
+
+<style>
+  .detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+  }
+  .detalle__info { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 6px; }
+  .detalle__titulo { font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-weight: 700; }
+  .detalle__texto { color: var(--tinta-suave); max-width: 44ch; }
+  .detalle__precios { list-style: none; margin: 8px 0 0; padding: 0; width: 100%; border-top: 1px solid var(--linea); }
+  .detalle__precios li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linea);
+  }
+  .detalle__opcion { font-weight: 500; }
+  .detalle__precio { font: 650 1.1rem/1 var(--f-titulos); font-variant-numeric: tabular-nums; }
+  .detalle__pedir {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--tinta);
+    color: var(--fondo);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease;
+  }
+  .detalle__pedir:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .detalle__pedir:hover { background: #000; } }
+  .detalle__nota { font-size: 0.9rem; color: var(--tinta-suave); }
+  @media (max-width: 760px) {
+    .detalle { grid-template-columns: 1fr; }
+    .detalle__precios li { grid-template-columns: 1fr auto; row-gap: 8px; }
+    .detalle__pedir { grid-column: 1 / -1; justify-content: center; }
+  }
+</style>
