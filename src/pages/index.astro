@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Cortador from '../components/Cortador.astro';
 import Icono from '../components/Icono.astro';
 import Logo from '../components/Logo.astro';
+import logoCompleto from '../assets/logo-pom-completo.png';
 import tienda from '../data/tienda.json';
 import DetalleSet from '../components/DetalleSet.astro';
 import { whatsapp, whatsappProducto, instagram, slug } from '../lib/enlaces';
@@ -35,8 +36,7 @@ const fotosHero = [fotoTorta, fotoOso, fotoRosa, fotoMapache];
   <header class="cabecera">
     <div class="envoltura cabecera__fila">
       <a class="marca" href="#inicio" aria-label={`${tienda.nombre}, ir al inicio`}>
-        <Logo class="marca__icono" />
-        <span>{tienda.nombre}</span>
+        <Image src={logoCompleto} alt={tienda.nombre} height={44} densities={[1, 2, 3]} class="marca__logo" loading="eager" />
       </a>
       <nav class="menu" aria-label="Secciones">
         <a href="#productos">Catálogo</a>
@@ -237,15 +237,15 @@ const fotosHero = [fotoTorta, fotoOso, fotoRosa, fotoMapache];
         <h2 id="titulo-contacto">{tienda.contactoTitulo}</h2>
         <p>{tienda.contactoTexto}</p>
         <div class="contacto__acciones">
-          <a class="boton" href={whatsapp()} target="_blank" rel="noopener">
+          <a class="boton boton--invertido" href={whatsapp()} target="_blank" rel="noopener">
             <Icono nombre="whatsapp" /> {tienda.whatsappTexto}
           </a>
-          <a class="boton boton--claro" href={instagram} target="_blank" rel="noopener">
+          <a class="boton boton--invertido boton--claro" href={instagram} target="_blank" rel="noopener">
             <Icono nombre="instagram" /> @{tienda.instagram}
           </a>
           {
             tienda.email && (
-              <a class="boton boton--claro" href={`mailto:${tienda.email}`}>
+              <a class="boton boton--invertido boton--claro" href={`mailto:${tienda.email}`}>
                 <Icono nombre="mail" /> {tienda.email}
               </a>
             )
@@ -369,6 +369,10 @@ const fotosHero = [fotoTorta, fotoOso, fotoRosa, fotoMapache];
     letter-spacing: 0.02em;
     text-decoration: none;
     margin-right: auto;
+  }
+  .marca :global(.marca__logo) {
+    height: 44px;
+    width: auto;
   }
   .marca :global(.marca__icono) {
     width: 40px;
@@ -773,8 +777,8 @@ const fotosHero = [fotoTorta, fotoOso, fotoRosa, fotoMapache];
   .contacto__caja {
     position: relative;
     overflow: hidden;
-    background: var(--coral-claro);
-    color: var(--tinta);
+    background: var(--cacao);
+    color: var(--fondo);
     border-radius: 36px;
     padding: clamp(40px, 7vw, 96px);
   }
@@ -786,7 +790,7 @@ const fotosHero = [fotoTorta, fotoOso, fotoRosa, fotoMapache];
   .contacto__caja > p {
     margin-top: 18px;
     font-size: 1.15rem;
-    color: #5a463c;
+    color: #f3e3d4;
     position: relative;
   }
   .contacto__acciones {
