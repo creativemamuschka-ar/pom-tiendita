@@ -38,7 +38,20 @@ function flor(cx: number, cy: number, r: number, petalos = 9) {
   return d + ' Z';
 }
 
+// Flor del logo de POM (cinco pétalos redondos).
+function florPom(cx: number, cy: number, v: number, r: number) {
+  const pt = (ang: number) => {
+    const a = (ang * Math.PI) / 180;
+    return `${(cx + v * Math.cos(a)).toFixed(2)} ${(cy + v * Math.sin(a)).toFixed(2)}`;
+  };
+  let d = `M${pt(-126)}`;
+  for (let i = 0; i < 5; i++) d += ` A${r} ${r} 0 1 1 ${pt(-54 + i * 72)}`;
+  return d + ' Z';
+}
+const corazonPom = 'M50 61 C42 55.5 38.5 51 39.5 47 C40.5 43.5 45.5 42 50 46.5 C54.5 42 59.5 43.5 60.5 47 C61.5 51 58 55.5 50 61 Z';
+
 const formas: Record<string, string> = {
+  pom: florPom(50, 53, 25, 15.8),
   corazon: 'M50 84 C22 66 11 49 14 34 C17 20 36 14 50 31 C64 14 83 20 86 34 C89 49 78 66 50 84 Z',
   estrella: estrella(50, 54, 39, 17),
   nube: 'M27 72 C15 72 10 60 18 52 C14 40 27 31 37 37 C41 24 61 23 65 37 C76 31 89 41 84 53 C92 59 87 72 75 72 Z',
@@ -75,5 +88,12 @@ const uid = `c${Math.random().toString(36).slice(2, 8)}`;
     <path d={d} stroke={oscuro} stroke-width="10"></path>
     <path d={d} stroke={`url(#${uid}-capas)`} stroke-width="6.5" transform="translate(-0.8 -1.4)"></path>
     <path d={d} stroke="#fff" stroke-opacity="0.45" stroke-width="0.9" transform="translate(-1.6 -2.6)"></path>
+    {forma === 'pom' && (
+      <>
+        <path d={corazonPom} stroke="#2A1A10" stroke-opacity="0.2" stroke-width="5" transform="translate(1.8 3)" filter={`url(#${uid}-sombra)`}></path>
+        <path d={corazonPom} stroke={colores.coral[1]} stroke-width="5.5"></path>
+        <path d={corazonPom} stroke={colores.coral[0]} stroke-width="3.4" transform="translate(-0.5 -0.9)"></path>
+      </>
+    )}
   </g>
 </svg>
