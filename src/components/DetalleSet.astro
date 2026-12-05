@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import Galeria from './Galeria.astro';
 import Icono from './Icono.astro';
 import { whatsappSet, whatsappProducto } from '../lib/enlaces';
+import tienda from '../data/tienda.json';
 interface Props { pub: CollectionEntry<'publicaciones'>; nivel?: 'h1' | 'h2' }
 const { pub, nivel = 'h2' } = Astro.props;
 const d = pub.data;
@@ -31,7 +32,9 @@ const Titulo = nivel;
     ) : (
       <a class="boton" href={whatsappProducto(d.titulo)} target="_blank" rel="noopener"><Icono nombre="whatsapp" /> Consultar</a>
     )}
-    <p class="detalle__nota">El botón abre WhatsApp con tu pedido ya escrito.</p>
+    <p class="detalle__nota">
+      {d.precios && d.precios.length > 0 && tienda.notaSets && <>{tienda.notaSets} </>}El botón abre WhatsApp con tu pedido ya armado.
+    </p>
   </div>
 </div>
 

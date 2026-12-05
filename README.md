@@ -10,7 +10,8 @@ Sitio estático hecho con [Astro](https://astro.build). Para actualizar contenid
 
 ## Publicación
 
-Cada push a `main` publica el sitio en GitHub Pages con `.github/workflows/publicar.yml`:
-https://creativemamuschka-ar.github.io/pom-tiendita/
+Cada push a `main` publica el sitio en GitHub Pages con `.github/workflows/publicar.yml`
+(la dirección y la carpeta las toma solo de la configuración de Pages).
+Para que funcione: Settings → Pages → Source: **GitHub Actions**.
 
-La primera vez hay que activar Pages en GitHub: Settings → Pages → Source: **GitHub Actions**.
+Las fotos de cada set están en `src/content/publicaciones/fotos/<set>/`.

@@ -22,8 +22,13 @@ publicaciones.forEach((p) => p.data.etiqueta && conteo.set(p.data.etiqueta, (con
 const etiquetas = [...conteo.entries()].sort((a, b) => b[1] - a[1]).map(([e]) => e);
 const porTanda = tienda.publicacionesPorTanda ?? 9;
 const fecha = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long' });
-const formasValor = ['estrella', 'corazon', 'nube'];
-const coloresValor = ['coral', 'rosa', 'cielo'];
+const formasValor = ['estrella', 'corazon', 'flor', 'nube'];
+const coloresValor = ['coral', 'rosa', 'manteca', 'menta'];
+import fotoTorta from '../content/publicaciones/fotos/cumple/img1.jpg';
+import fotoOso from '../content/publicaciones/fotos/baby_shower/img1.jpg';
+import fotoRosa from '../content/publicaciones/fotos/flores/img1.jpg';
+import fotoMapache from '../content/publicaciones/fotos/animales_bosque/img1.png';
+const fotosHero = [fotoTorta, fotoOso, fotoRosa, fotoMapache];
 ---
 
 <Base>
@@ -34,7 +39,8 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
         <span>{tienda.nombre}</span>
       </a>
       <nav class="menu" aria-label="Secciones">
-        <a href="#productos">Productos</a>
+        <a href="#productos">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
         <a href="#como-comprar">Cómo comprar</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -61,20 +67,15 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
           </a>
         </div>
       </div>
-      <div class="hero__mesa" aria-hidden="true">
-        <Cortador forma="estrella" color="manteca" class="pieza pieza--1" />
-        <Cortador forma="corazon" color="coral" class="pieza pieza--2" />
-        <Cortador forma="nube" color="cielo" class="pieza pieza--3" />
-        <Cortador forma="arbol" color="menta" class="pieza pieza--4" />
-        <Cortador forma="flor" color="rosa" class="pieza pieza--5" />
-        <span class="miga miga--1"></span>
-        <span class="miga miga--2"></span>
-        <span class="miga miga--3"></span>
+      <div class="hero__mosaico">
+        {fotosHero.map((f, i) => (
+          <Image src={f} alt="" widths={[300, 500, 700]} sizes="(min-width: 960px) 25vw, 45vw" loading="eager" class={`hero__foto hero__foto--${i + 1}`} />
+        ))}
       </div>
     </section>
 
     <!-- ============ QUÉ HACEMOS ============ -->
-    <section class="valor envoltura" aria-labelledby="titulo-valor">
+    <section class="valor envoltura" id="nosotros" aria-labelledby="titulo-valor">
       <h2 id="titulo-valor" class="valor__titulo">
         {tienda.frase.antes} <em>{tienda.frase.resaltado}</em> {tienda.frase.despues}
       </h2>
@@ -82,7 +83,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
         {
           tienda.valor.map((v, i) => (
             <li>
-              <Cortador forma={formasValor[i % 3]} color={coloresValor[i % 3]} class="valor__icono" />
+              <Cortador forma={formasValor[i % 4]} color={coloresValor[i % 4]} class="valor__icono" />
               <h3>{v.titulo}</h3>
               <p>{v.texto}</p>
             </li>
@@ -95,7 +96,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     <section class="productos" id="productos" aria-labelledby="titulo-productos">
       <div class="envoltura">
         <div class="productos__cabeza">
-          <h2 id="titulo-productos">Novedades del taller</h2>
+          <h2 id="titulo-productos">Catálogo</h2>
           <a class="enlace-flecha" href={instagram} target="_blank" rel="noopener">
             Más en Instagram <Icono nombre="flecha" />
           </a>
@@ -136,7 +137,6 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
                 <div class="tarjeta__cuerpo">
                   <p class="tarjeta__meta">
                     {p.data.etiqueta && <span class="chip">{p.data.etiqueta}</span>}
-                    <time datetime={p.data.fecha.toISOString()}>{fecha.format(p.data.fecha)}</time>
                   </p>
                   <h3>{p.data.titulo}</h3>
                   <p class="tarjeta__texto">{p.body?.trim()}</p>
@@ -201,8 +201,15 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
         <div class="comprar__columnas">
           <div>
             <h3><Icono nombre="pago" /> Medios de pago</h3>
-            <ul class="lista">
-              {tienda.pagos.map((m) => <li>{m}</li>)}
+            <ul class="lista lista--envios">
+              {
+                tienda.pagos.map((m) => (
+                  <li>
+                    <strong>{m.titulo}</strong>
+                    <span>{m.texto}</span>
+                  </li>
+                ))
+              }
             </ul>
             {tienda.pagosNota && <p class="nota">{tienda.pagosNota}</p>}
           </div>
@@ -226,7 +233,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     <!-- ============ CONTACTO ============ -->
     <section class="contacto envoltura" id="contacto" aria-labelledby="titulo-contacto">
       <div class="contacto__caja">
-        <Cortador forma="muneco" color="coral" class="contacto__muneco" rotar={-8} />
+        <Logo class="contacto__muneco" />
         <h2 id="titulo-contacto">{tienda.contactoTitulo}</h2>
         <p>{tienda.contactoTexto}</p>
         <div class="contacto__acciones">
@@ -425,70 +432,25 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     gap: 12px;
     margin-top: 36px;
   }
-  .hero__mesa {
-    position: relative;
+  .hero__mosaico {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(10px, 1.4vw, 16px);
+  }
+  .hero__mosaico :global(.hero__foto) {
+    width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
-    border-radius: 36px;
-    background:
-      radial-gradient(120% 90% at 30% 20%, #fdeedd 0%, transparent 60%),
-      var(--manteca);
-    box-shadow:
-      inset 0 0 0 1px rgb(42 30 23 / 0.05),
-      0 30px 60px -40px rgb(120 70 20 / 0.55);
-    overflow: hidden;
+    object-fit: cover;
+    border-radius: 24px;
+    background: #f8e8db;
+    box-shadow: 0 24px 50px -36px rgb(120 70 40 / 0.6);
+    animation: caer 800ms var(--ease-out) both;
   }
-  .hero__mesa :global(.pieza) {
-    position: absolute;
-    animation: caer 900ms var(--ease-out) both;
-  }
-  .hero__mesa :global(.pieza--1) {
-    width: 46%;
-    left: 6%;
-    top: 6%;
-    rotate: -10deg;
-    animation-delay: 200ms;
-  }
-  .hero__mesa :global(.pieza--2) {
-    width: 42%;
-    right: 6%;
-    top: 12%;
-    rotate: 8deg;
-    animation-delay: 280ms;
-    --giro-desde: 14deg;
-  }
-  .hero__mesa :global(.pieza--3) {
-    width: 44%;
-    left: 4%;
-    bottom: 8%;
-    rotate: 6deg;
-    animation-delay: 360ms;
-  }
-  .hero__mesa :global(.pieza--4) {
-    width: 34%;
-    right: 12%;
-    bottom: 6%;
-    rotate: -6deg;
-    animation-delay: 430ms;
-    --giro-desde: 10deg;
-  }
-  .hero__mesa :global(.pieza--5) {
-    width: 26%;
-    left: 40%;
-    top: 40%;
-    rotate: 14deg;
-    animation-delay: 500ms;
-  }
-  .miga {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--durazno);
-    opacity: 0.6;
-  }
-  .miga--1 { left: 58%; top: 8%; }
-  .miga--2 { left: 34%; top: 54%; width: 6px; height: 6px; }
-  .miga--3 { right: 8%; top: 56%; width: 12px; height: 12px; }
+  .hero__mosaico :global(.hero__foto--1) { rotate: -2deg; animation-delay: 160ms; }
+  .hero__mosaico :global(.hero__foto--2) { rotate: 1.5deg; translate: 0 18px; animation-delay: 230ms; --giro-desde: 8deg; }
+  .hero__mosaico :global(.hero__foto--3) { rotate: 1deg; animation-delay: 300ms; }
+  .hero__mosaico :global(.hero__foto--4) { rotate: -1.5deg; translate: 0 18px; animation-delay: 370ms; --giro-desde: 8deg; }
 
   /* ---------- Valor ---------- */
   .valor {
@@ -509,7 +471,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     padding: 0;
     margin: clamp(48px, 6vw, 80px) 0 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: clamp(24px, 4vw, 56px);
   }
   .valor__lista li {
@@ -592,7 +554,8 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
   .tarjeta__foto :global(img) {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #f8e8db;
     transition: transform 400ms var(--ease-out);
   }
   .tarjeta__foto :global(.tarjeta__ilustracion) {
@@ -810,7 +773,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
   .contacto__caja {
     position: relative;
     overflow: hidden;
-    background: var(--durazno);
+    background: var(--coral-claro);
     color: var(--tinta);
     border-radius: 36px;
     padding: clamp(40px, 7vw, 96px);
@@ -838,7 +801,7 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     width: clamp(180px, 26vw, 340px);
     right: -2%;
     bottom: -12%;
-    opacity: 0.95;
+    rotate: -10deg;
   }
 
 
@@ -949,9 +912,12 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     .hero h1 {
       max-width: 15ch;
     }
-    .hero__mesa {
+    .hero__mosaico {
       max-width: 560px;
       width: 100%;
+    }
+    .valor__lista {
+      grid-template-columns: repeat(2, 1fr);
     }
     .grilla {
       grid-template-columns: repeat(2, 1fr);
@@ -978,9 +944,6 @@ const coloresValor = ['coral', 'rosa', 'cielo'];
     }
     .hero__acciones .boton {
       width: 100%;
-    }
-    .hero__mesa {
-      border-radius: 28px;
     }
     .valor__lista,
     .grilla,

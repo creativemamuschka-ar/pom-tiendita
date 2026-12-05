@@ -56,7 +56,7 @@ Texto breve del set.
 
 En la tarjeta se ve "Desde" con el primer precio, y al tocarla se abre el set con la galería y
 un botón "Pedir" por cada opción. Cada set tiene su propio enlace para compartir, por ejemplo
-`.../pom-tiendita/#set-navidad` (el nombre sale del archivo, sin la fecha).
+`.../#harry-potter` (el nombre sale del archivo, sin la fecha).
 
 ### Filtros y "Ver más"
 

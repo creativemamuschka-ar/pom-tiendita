@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// El sitio se publica en GitHub Pages: https://creativemamuschka-ar.github.io/pom-tiendita/
-// Si más adelante se usa un dominio propio, cambiar `site` y poner `base: '/'`.
+// En GitHub Pages, la dirección y la carpeta las completa el workflow de publicación
+// (.github/workflows/publicar.yml). En tu compu se usa la raíz.
 export default defineConfig({
-  site: 'https://creativemamuschka-ar.github.io',
-  base: '/pom-tiendita',
+  site: process.env.SITE_URL || 'https://pom-tiendita.github.io',
+  base: process.env.BASE_PATH || '/',
 });

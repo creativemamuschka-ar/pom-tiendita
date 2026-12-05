@@ -50,11 +50,11 @@ const { fotos, titulo } = Astro.props;
     scrollbar-width: none;
     border-radius: var(--radio);
     aspect-ratio: 1 / 1;
-    background: var(--superficie);
+    background: #f8e8db;
   }
   .galeria__pista::-webkit-scrollbar { display: none; }
   .galeria__cuadro { flex: 0 0 100%; scroll-snap-align: start; }
-  .galeria__cuadro :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .galeria__cuadro :global(img) { width: 100%; height: 100%; object-fit: contain; background: #f8e8db; }
   .galeria__miniaturas { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
   .galeria__mini {
     flex: none;

@@ -4,62 +4,68 @@
   "titular": {
     "antes": "Cortadores de galletitas",
     "resaltado": "impresos en 3D",
-    "despues": ", con la forma que imagines"
+    "despues": ", con diseño propio"
   },
-  "descripcion": "Diseñamos e imprimimos cortadores de galletitas, sellos y marcadores de fondant. Modelos propios y a pedido, con tu logo, tu nombre o el dibujo que imagines.",
+  "descripcion": "Sets temáticos para galletitas, fondant, pasta de goma y porcelana fría. Diseñamos e imprimimos cada cortador nosotros, y podés armar tu kit combinando diseños de cada temática.",
   "frase": {
-    "antes": "Diseñamos cada cortador en la compu y lo imprimimos capa por capa, para que tus galletitas salgan",
-    "resaltado": "exactamente",
-    "despues": "como las pensaste."
+    "antes": "Diseñamos cada cortador desde cero y lo imprimimos capa por capa, para que tus galletitas salgan",
+    "resaltado": "con un corte limpio",
+    "despues": "y un estampado definido."
   },
-  "contactoTitulo": "¿Tenés una idea? Contanos y la hacemos cortador.",
-  "contactoTexto": "Respondemos todas las consultas por WhatsApp e Instagram.",
-  "pieFrase": "Hecho a mano, capa por capa.",
-  "ciudad": "Tu ciudad",
+  "contactoTitulo": "¿Buscás un diseño personalizado o un color especial?",
+  "contactoTexto": "Hacemos impresiones 3D a pedido, recuerdos para eventos y regalos corporativos. ¡Consultanos!",
+  "pieFrase": "Hecho por nosotros, capa por capa.",
+  "ciudad": "Versalles, CABA",
   "whatsapp": "5491173667118",
   "whatsappTexto": "+54 9 11 7366-7118",
-  "mensajeWhatsapp": "¡Hola! Vi la página y quiero hacer una consulta.",
+  "mensajeWhatsapp": "¡Hola! Vi la página de POM y quiero hacer una consulta.",
   "instagram": "pom.tiendita",
   "email": "",
   "valor": [
     {
-      "titulo": "Diseño a medida",
-      "texto": "Mandanos una idea, un logo o un dibujo y lo convertimos en un cortador que es solo tuyo."
+      "titulo": "Diseño propio y exclusivo",
+      "texto": "Desarrollados desde cero y optimizados para lograr un corte limpio y un estampado definido, sin que la masa se pegue ni pierda forma al desmoldar."
     },
     {
-      "titulo": "Pensados para cortar bien",
-      "texto": "Filo fino para un corte limpio y borde ancho para apoyar la mano sin lastimarte."
+      "titulo": "Material eco-friendly",
+      "texto": "Fabricados en PLA (ácido poliláctico), un plástico de origen vegetal que se obtiene de recursos renovables como el almidón de maíz o la caña de azúcar."
     },
     {
-      "titulo": "Sets para cada ocasión",
-      "texto": "Cumpleaños, Navidad, Pascua, baby showers y fechas de tu emprendimiento pastelero."
+      "titulo": "100% producción propia",
+      "texto": "Controlamos todo el proceso de diseño e impresión 3D de punta a punta, con precisión, solidez y control de calidad en cada pieza."
+    },
+    {
+      "titulo": "Multiuso y versátil",
+      "texto": "Para galletitas, pasta de goma, fondant, porcelana fría y masas de modelar. Tip: en repostería, poné un film sobre la masa antes de cortar."
     }
   ],
   "pagos": [
-    "Transferencia bancaria",
-    "Mercado Pago",
-    "Efectivo al retirar"
+    {
+      "titulo": "Transferencia o efectivo",
+      "texto": "10% de descuento."
+    },
+    {
+      "titulo": "Tarjeta de crédito o débito",
+      "texto": "En 1 pago con Mercado Pago (con interés)."
+    }
   ],
-  "pagosNota": "Para pedidos personalizados pedimos una seña del 50% para empezar a diseñar.",
+  "pagosNota": "",
   "envios": [
     {
-      "titulo": "Retiro",
-      "texto": "Coordinamos punto de retiro en Tu ciudad."
+      "titulo": "Mensajería",
+      "texto": "Envíos dentro de CABA."
     },
     {
-      "titulo": "Envío a domicilio",
-      "texto": "Por correo a todo el país. El costo depende del destino."
-    },
-    {
-      "titulo": "Cadete",
-      "texto": "Envíos en el día dentro de la zona, a convenir."
+      "titulo": "Retiro gratis",
+      "texto": "En punto de retiro en Versalles, con coordinación previa."
     }
   ],
   "pasos": [
-    "Nos escribís por WhatsApp o Instagram con lo que buscás.",
-    "Te mandamos el diseño y el presupuesto.",
-    "Pagás o señás y lo imprimimos.",
-    "Lo retirás o te lo enviamos."
+    "Elegís la temática y los diseños que querés. Podés combinar dentro de cada set.",
+    "Nos escribís por WhatsApp o Instagram con tu pedido.",
+    "Pagás por transferencia, efectivo o Mercado Pago.",
+    "Lo retirás en Versalles o te lo enviamos dentro de CABA."
   ],
-  "publicacionesPorTanda": 9
+  "publicacionesPorTanda": 9,
+  "notaSets": "Podés armar tu kit combinando diseños de esta temática."
 }
